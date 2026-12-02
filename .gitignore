@@ -7,3 +7,7 @@
 
 # The visual desk's generated timelines (built from the private pipeline)
 /viz/out/
+
+# Property outlook: raw downloads are re-fetched every run
+/property-outlook/data/raw/
+__pycache__/

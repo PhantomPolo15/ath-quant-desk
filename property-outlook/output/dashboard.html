@@ -1,0 +1,313 @@
+<title>Australian Property Outlook</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: a single editorial column of flat sections on paper; summary first, then the table, then a grid of state cards. Square corners, mint rule, no shadows. */
+:root {
+  --surface: #f7f5f2; --ink: #1a1a1a; --muted: #5a5a55; --forest: #1b4332; --mint: #52b788;
+  --tint: #eae6de; --grid: #e3ded5; --up: #2f8a62; --down: #b4432f; --mixed: #8a6a12;
+  --up-bg: #dcefe3; --down-bg: #f6dfd8; --mixed-bg: #f3e9c9; --band: rgba(82,183,136,.22); --link: #1b4332;
+  --sans: "Helvetica World","Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --surface: #1a1a1a; --ink: #f7f5f2; --muted: #b5c0b8; --forest: #7fcda6; --mint: #52b788;
+  --tint: #2a2a2a; --grid: #333330; --up: #7fcda6; --down: #f0a08e; --mixed: #e6c56b;
+  --up-bg: #1f3a2d; --down-bg: #43231c; --mixed-bg: #3d3318; --band: rgba(82,183,136,.25); --link: #a9dcc2; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --surface: #1a1a1a; --ink: #f7f5f2; --muted: #b5c0b8; --forest: #7fcda6; --mint: #52b788;
+  --tint: #2a2a2a; --grid: #333330; --up: #7fcda6; --down: #f0a08e; --mixed: #e6c56b;
+  --up-bg: #1f3a2d; --down-bg: #43231c; --mixed-bg: #3d3318; --band: rgba(82,183,136,.25); --link: #a9dcc2; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { background: var(--surface); color: var(--ink); font-family: var(--sans); font-size: 15px; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0 48px; }
+main { max-width: 1120px; margin: 0 auto; display: grid; gap: 44px; }
+main > * { min-width: 0; }
+.hero { padding-top: 36px; display: grid; gap: 14px; }
+.eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { font-size: clamp(30px, 5vw, 52px); line-height: 1.05; letter-spacing: -.015em; margin: 0; text-wrap: balance; }
+h2 { font-size: 22px; letter-spacing: -.01em; margin: 0 0 6px; text-wrap: balance; }
+h3 { font-size: 17px; margin: 0; }
+h4 { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 14px 0 6px; }
+.rule { width: 80px; height: 3px; background: var(--mint); }
+.lede { font-size: 18px; max-width: 70ch; margin: 0; }
+.small { font-size: 13px; } .muted { color: var(--muted); }
+section > p { max-width: 72ch; }
+.bl { background: var(--forest); color: #f7f5f2; padding: 22px 24px; display: grid; gap: 8px; }
+:root[data-theme="dark"] .bl { color: #1a1a1a; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .bl { color: #1a1a1a; } }
+.bl .eyebrow { color: inherit; opacity: .8; }
+.bl p { margin: 0; font-size: 17px; max-width: 75ch; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { padding: 9px 10px; text-align: left; border-bottom: 2px solid var(--grid); vertical-align: top; }
+thead th { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 700; }
+th .sub { display: block; text-transform: none; letter-spacing: 0; font-weight: 400; }
+.sub2 { font-size: 11px; }
+td.num { text-align: right; white-space: nowrap; }
+.rng { display: block; font-size: 12px; color: var(--muted); font-weight: 400; }
+table.main { min-width: 860px; } table.main tbody th { white-space: nowrap; }
+tr.nat { background: var(--tint); }
+table.snap { min-width: 640px; }
+.pill { display: inline-block; padding: 2px 8px; font-size: 13px; font-weight: 700; }
+.pill.up { background: var(--up-bg); color: var(--up); }
+.pill.down { background: var(--down-bg); color: var(--down); }
+.pill.mixed { background: var(--mixed-bg); color: var(--mixed); }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--muted); margin-top: 10px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 28px 24px; }
+.card { min-width: 0; border-top: 3px solid var(--mint); padding-top: 12px; }
+.card header { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 6px; }
+svg { display: block; width: 100%; height: auto; }
+.fan .grid { stroke: var(--grid); stroke-width: 1; }
+.fan .band { fill: var(--band); stroke: none; }
+.fan .hist { fill: none; stroke: var(--ink); stroke-width: 2; }
+.fan .mid { fill: none; stroke: var(--mint); stroke-width: 2.5; }
+.fan .now { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 2 3; }
+.fan .dot { fill: var(--ink); stroke: var(--surface); stroke-width: 2; }
+.fan .ax, .drv .dl, .drv .dv { fill: var(--muted); font-size: 10.5px; font-family: var(--sans); }
+.drv .dl { fill: var(--ink); font-size: 11.5px; }
+.drv .axis { stroke: var(--grid); stroke-width: 2; }
+.drv .pos { fill: var(--up); } .drv .neg { fill: var(--down); }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 18px; margin-bottom: 18px; }
+.kpis div { display: grid; gap: 2px; border-top: 2px solid var(--grid); padding-top: 10px; min-width: 0; }
+.kpis .k { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 700; }
+.kpis .v { font-size: 28px; font-weight: 700; letter-spacing: -.015em; }
+.kpis .s { font-size: 12px; color: var(--muted); }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+.two > div { min-width: 0; }
+ul { padding-left: 18px; margin: 6px 0; } li { margin: 4px 0; }
+a { color: var(--link); } a:focus-visible { outline: 2px solid var(--mint); outline-offset: 2px; }
+.disc { border-top: 3px solid var(--mint); padding-top: 14px; font-size: 13px; color: var(--muted); max-width: 80ch; }
+.plain { background: var(--tint); padding: 14px 16px; font-size: 14px; }
+.plain b { color: var(--ink); }
+</style>
+<main>
+<section class="hero">
+  <span class="eyebrow">Dollars With Dan · Model run 2026-12-02 09:28 AWST</span>
+  <h1>Australian Property Outlook</h1>
+  <div class="rule"></div>
+  <p class="lede">Where dwelling prices are likely to head over the next 3, 6, 12 and 24 months, nationally and by state. Built from RBA and ABS data and refreshed monthly.</p>
+  <p class="small muted">The latest ABS price reading is 2026Q3 (marked preliminary). We are now in 2026Q4, so the model first estimates where prices sit today, then measures each horizon from there.</p>
+</section>
+
+<section class="bl" aria-label="Bottom line">
+  <span class="eyebrow">Bottom line</span>
+  <p>Nationally, the model's middle estimate is <b>+3.9%</b> over the next 12 months, with an 80% range of −4.3% to +9.6%. It puts the chance of national prices being lower in 12 months at <b>24%</b>. Strongest state: <b>Tasmania</b> (+5.3%). Weakest: <b>ACT</b> (+3.3%). Highest chance of a fall: <b>Northern Territory</b> (33%).</p>
+  <p class="small" style="opacity:.85">These are ranges, not targets. In back-testing the model was about as accurate as each state's long-run trend and clearly better than assuming no change, but it has never reliably called the start of a downturn. Read the chance-of-fall column alongside the middle estimate.</p>
+</section>
+
+<section>
+  <h2>Forecast by state</h2>
+  <p class="small muted">Change in mean dwelling price from 2026Q4. "Middle" is the median outcome; the range covers 8 in 10 outcomes the model expects. Chance of fall is the probability prices are lower at the end of the period than today.</p>
+  <div class='scroll'><table class='main'><thead><tr><th rowspan='2'>State</th><th colspan='2'>3 months<span class='sub'>to 2027Q1</span></th><th colspan='2'>6 months<span class='sub'>to 2027Q2</span></th><th colspan='2'>12 months<span class='sub'>to 2027Q4</span></th><th colspan='2'>24 months<span class='sub'>to 2028Q4</span></th></tr><tr><th class='sub2'>Middle (80% range)</th><th class='sub2'>Chance of fall</th><th class='sub2'>Middle (80% range)</th><th class='sub2'>Chance of fall</th><th class='sub2'>Middle (80% range)</th><th class='sub2'>Chance of fall</th><th class='sub2'>Middle (80% range)</th><th class='sub2'>Chance of fall</th></tr></thead><tbody><tr class='nat'><th scope='row'>Australia<span class='rng'>$1.05m · −0.1% last 12m</span></th><td class='num'><b>+0.4%</b><span class='rng'>−2% to +3%</span></td><td class='num'><span class='pill mixed'>38%</span></td><td class='num'><b>+1.4%</b><span class='rng'>−3% to +6%</span></td><td class='num'><span class='pill mixed'>32%</span></td><td class='num'><b>+3.9%</b><span class='rng'>−4% to +10%</span></td><td class='num'><span class='pill up'>24%</span></td><td class='num'><b>+10.3%</b><span class='rng'>−1% to +23%</span></td><td class='num'><span class='pill up'>12%</span></td></tr><tr><th scope='row'>New South Wales<span class='rng'>$1.24m · −4.5% last 12m</span></th><td class='num'><b>+0.2%</b><span class='rng'>−2% to +4%</span></td><td class='num'><span class='pill mixed'>45%</span></td><td class='num'><b>+1.0%</b><span class='rng'>−4% to +8%</span></td><td class='num'><span class='pill mixed'>40%</span></td><td class='num'><b>+3.4%</b><span class='rng'>−3% to +16%</span></td><td class='num'><span class='pill up'>25%</span></td><td class='num'><b>+9.8%</b><span class='rng'>−2% to +35%</span></td><td class='num'><span class='pill up'>14%</span></td></tr><tr><th scope='row'>Victoria<span class='rng'>$892k · −3.8% last 12m</span></th><td class='num'><b>+0.5%</b><span class='rng'>−2% to +4%</span></td><td class='num'><span class='pill mixed'>40%</span></td><td class='num'><b>+1.5%</b><span class='rng'>−3% to +8%</span></td><td class='num'><span class='pill mixed'>32%</span></td><td class='num'><b>+4.1%</b><span class='rng'>−2% to +16%</span></td><td class='num'><span class='pill up'>21%</span></td><td class='num'><b>+10.7%</b><span class='rng'>−0% to +35%</span></td><td class='num'><span class='pill up'>11%</span></td></tr><tr><th scope='row'>Queensland<span class='rng'>$1.07m · +5.2% last 12m</span></th><td class='num'><b>+0.6%</b><span class='rng'>−2% to +4%</span></td><td class='num'><span class='pill mixed'>39%</span></td><td class='num'><b>+1.6%</b><span class='rng'>−3% to +8%</span></td><td class='num'><span class='pill up'>29%</span></td><td class='num'><b>+4.3%</b><span class='rng'>−2% to +15%</span></td><td class='num'><span class='pill up'>20%</span></td><td class='num'><b>+10.8%</b><span class='rng'>+0% to +34%</span></td><td class='num'><span class='pill up'>9%</span></td></tr><tr><th scope='row'>Western Australia<span class='rng'>$1.04m · +10.5% last 12m</span></th><td class='num'><b>+0.7%</b><span class='rng'>−3% to +5%</span></td><td class='num'><span class='pill mixed'>40%</span></td><td class='num'><b>+1.8%</b><span class='rng'>−4% to +10%</span></td><td class='num'><span class='pill mixed'>34%</span></td><td class='num'><b>+4.2%</b><span class='rng'>−4% to +20%</span></td><td class='num'><span class='pill up'>25%</span></td><td class='num'><b>+9.8%</b><span class='rng'>−4% to +43%</span></td><td class='num'><span class='pill up'>18%</span></td></tr><tr><th scope='row'>South Australia<span class='rng'>$959k · +6.9% last 12m</span></th><td class='num'><b>+0.9%</b><span class='rng'>−1% to +4%</span></td><td class='num'><span class='pill mixed'>32%</span></td><td class='num'><b>+2.1%</b><span class='rng'>−2% to +7%</span></td><td class='num'><span class='pill up'>22%</span></td><td class='num'><b>+4.8%</b><span class='rng'>−1% to +14%</span></td><td class='num'><span class='pill up'>13%</span></td><td class='num'><b>+11.5%</b><span class='rng'>+2% to +32%</span></td><td class='num'><span class='pill up'>4%</span></td></tr><tr><th scope='row'>Tasmania<span class='rng'>$721k · +4.5% last 12m</span></th><td class='num'><b>+1.0%</b><span class='rng'>−2% to +5%</span></td><td class='num'><span class='pill mixed'>34%</span></td><td class='num'><b>+2.2%</b><span class='rng'>−3% to +9%</span></td><td class='num'><span class='pill up'>27%</span></td><td class='num'><b>+5.3%</b><span class='rng'>−2% to +18%</span></td><td class='num'><span class='pill up'>18%</span></td><td class='num'><b>+12.9%</b><span class='rng'>+0% to +41%</span></td><td class='num'><span class='pill up'>8%</span></td></tr><tr><th scope='row'>ACT<span class='rng'>$947k · −0.2% last 12m</span></th><td class='num'><b>+0.3%</b><span class='rng'>−2% to +4%</span></td><td class='num'><span class='pill mixed'>43%</span></td><td class='num'><b>+1.1%</b><span class='rng'>−4% to +8%</span></td><td class='num'><span class='pill mixed'>39%</span></td><td class='num'><b>+3.3%</b><span class='rng'>−4% to +16%</span></td><td class='num'><span class='pill up'>26%</span></td><td class='num'><b>+9.2%</b><span class='rng'>−3% to +36%</span></td><td class='num'><span class='pill up'>16%</span></td></tr><tr><th scope='row'>Northern Territory<span class='rng'>$610k · +9.8% last 12m</span></th><td class='num'><b>+0.7%</b><span class='rng'>−3% to +6%</span></td><td class='num'><span class='pill mixed'>40%</span></td><td class='num'><b>+1.5%</b><span class='rng'>−5% to +12%</span></td><td class='num'><span class='pill mixed'>40%</span></td><td class='num'><b>+3.4%</b><span class='rng'>−7% to +22%</span></td><td class='num'><span class='pill mixed'>33%</span></td><td class='num'><b>+7.9%</b><span class='rng'>−9% to +48%</span></td><td class='num'><span class='pill up'>26%</span></td></tr></tbody></table></div>
+  <div class="legend"><span><span class="pill up">under 30%</span> fall unlikely</span><span><span class="pill mixed">30–49%</span> coin-flip territory</span><span><span class="pill down">50%+</span> fall more likely than not</span></div>
+</section>
+
+<section>
+  <h2>State by state</h2>
+  <p class="small muted">Black line: ABS mean dwelling price over the last nine years. Green line and shading: the forecast path and its 80% range. Bars: how far each input pushes the 12-month forecast above or below the state's long-run trend, in percentage points.</p>
+  <div class="cards"><article class="card">
+<header><h3>Australia</h3><span class="pill up">+3.9% in 12m</span></header>
+<svg viewBox="0 0 320 150" class="fan" role="img" aria-label="Price history and forecast range">
+<line x1="4" x2="316" y1="100.0" y2="100.0" class="grid"/><line x1="4" x2="316" y1="70.0" y2="70.0" class="grid"/><line x1="4" x2="316" y1="40.0" y2="40.0" class="grid"/>
+<polygon points="284.0,58.1 287.6,57.9 291.1,52.4 294.7,47.5 301.8,40.7 316.0,16.6 316.0,59.2 301.8,65.6 294.7,63.4 291.1,61.2 287.6,57.9" class="band"/>
+<polyline points="4.0,119.3 12.0,119.6 20.0,120.8 28.0,122.3 36.0,124.1 44.0,126.7 52.0,126.2 60.0,122.8 68.0,119.8 76.0,118.4 84.0,119.3 92.0,116.4 100.0,110.9 108.0,104.3 116.0,98.2 124.0,89.4 132.0,80.8 140.0,78.4 148.0,80.0 156.0,85.2 164.0,85.1 172.0,85.1 180.0,81.1 188.0,79.3 196.0,75.2 204.0,73.1 212.0,69.7 220.0,69.5 228.0,66.1 236.0,65.3 244.0,61.6 252.0,58.0 260.0,50.8 268.0,47.2 276.0,51.4 284.0,58.1" class="hist"/>
+<polyline points="284.0,58.1 287.6,57.9 291.1,57.1 294.7,55.3 301.8,50.9 316.0,39.4" class="mid"/>
+<line x1="284.0" x2="284.0" y1="10" y2="130" class="now"/>
+<circle cx="284.0" cy="58.1" r="3.5" class="dot"/>
+<text x="4" y="145" class="ax">2017</text>
+<text x="280.0" y="12" class="ax" text-anchor="end">Latest</text>
+<text x="316" y="145" class="ax" text-anchor="end">2028Q4</text>
+</svg>
+<p class="small muted">Mean dwelling price, ABS. Shaded: 80% range to 2028Q4.</p>
+<h4>What's pushing the 12-month call</h4>
+<p class="muted small">National figures are the state forecasts weighted by the value of each state's housing stock.</p>
+</article><article class="card">
+<header><h3>New South Wales</h3><span class="pill up">+3.4% in 12m</span></header>
+<svg viewBox="0 0 320 150" class="fan" role="img" aria-label="Price history and forecast range">
+<line x1="4" x2="316" y1="100.0" y2="100.0" class="grid"/><line x1="4" x2="316" y1="70.0" y2="70.0" class="grid"/><line x1="4" x2="316" y1="40.0" y2="40.0" class="grid"/>
+<polygon points="284.0,73.1 287.6,73.6 291.1,67.4 294.7,61.2 301.8,48.5 316.0,16.5 316.0,76.5 301.8,79.2 294.7,79.5 291.1,77.6 287.6,73.6" class="band"/>
+<polyline points="4.0,116.2 12.0,117.1 20.0,118.9 28.0,121.2 36.0,124.2 44.0,126.8 52.0,126.5 60.0,121.8 68.0,119.2 76.0,117.6 84.0,118.6 92.0,115.4 100.0,110.2 108.0,103.2 116.0,98.2 124.0,84.7 132.0,76.8 140.0,75.2 148.0,79.1 156.0,86.3 164.0,86.6 172.0,87.1 180.0,80.7 188.0,80.4 196.0,76.9 204.0,75.6 212.0,73.3 220.0,73.7 228.0,70.6 236.0,71.6 244.0,67.5 252.0,65.5 260.0,61.2 268.0,58.5 276.0,66.0 284.0,73.1" class="hist"/>
+<polyline points="284.0,73.1 287.6,73.6 291.1,73.3 294.7,72.0 301.8,68.2 316.0,57.8" class="mid"/>
+<line x1="284.0" x2="284.0" y1="10" y2="130" class="now"/>
+<circle cx="284.0" cy="73.1" r="3.5" class="dot"/>
+<text x="4" y="145" class="ax">2017</text>
+<text x="280.0" y="12" class="ax" text-anchor="end">Latest</text>
+<text x="316" y="145" class="ax" text-anchor="end">2028Q4</text>
+</svg>
+<p class="small muted">Mean dwelling price, ABS. Shaded: 80% range to 2028Q4.</p>
+<h4>What's pushing the 12-month call</h4>
+<svg viewBox="0 0 320 220" class="drv" role="img" aria-label="What is pushing the 12-month forecast">
+<line x1="160.0" x2="160.0" y1="14" y2="214" class="axis"/><text x="0" y="10" class="dl">Growth in new home lending, 12 months</text><rect x="50.0" y="16" width="110.0" height="12" class="neg"/><text x="46.0" y="26" class="dv" text−anchor="end">−1.0 pts</text><text x="0" y="54" class="dl">Price vs its 5-year average</text><rect x="160.0" y="60" width="53.4" height="12" class="pos"/><text x="217.4" y="70" class="dv" text−anchor="start">+0.5 pts</text><text x="0" y="98" class="dl">Price change last quarter</text><rect x="116.1" y="104" width="43.9" height="12" class="neg"/><text x="112.1" y="114" class="dv" text−anchor="end">−0.4 pts</text><text x="0" y="142" class="dl">Change in mortgage rate, 12 months</text><rect x="123.7" y="148" width="36.3" height="12" class="neg"/><text x="119.7" y="158" class="dv" text−anchor="end">−0.3 pts</text><text x="0" y="186" class="dl">Price change last 12 months</text><rect x="160.0" y="192" width="13.0" height="12" class="pos"/><text x="177.0" y="202" class="dv" text−anchor="start">+0.1 pts</text></svg>
+</article><article class="card">
+<header><h3>Victoria</h3><span class="pill up">+4.1% in 12m</span></header>
+<svg viewBox="0 0 320 150" class="fan" role="img" aria-label="Price history and forecast range">
+<line x1="4" x2="316" y1="100.0" y2="100.0" class="grid"/><line x1="4" x2="316" y1="70.0" y2="70.0" class="grid"/><line x1="4" x2="316" y1="40.0" y2="40.0" class="grid"/>
+<polygon points="284.0,82.5 287.6,82.3 291.1,75.0 294.7,67.8 301.8,53.2 316.0,17.5 316.0,83.2 301.8,86.8 294.7,87.8 291.1,86.1 287.6,82.3" class="band"/>
+<polyline points="4.0,112.5 12.0,113.2 20.0,114.4 28.0,118.6 36.0,120.4 44.0,125.8 52.0,124.1 60.0,119.0 68.0,112.1 76.0,109.5 84.0,112.2 92.0,110.4 100.0,103.1 108.0,94.9 116.0,86.0 124.0,80.6 132.0,72.1 140.0,72.0 148.0,74.9 156.0,80.6 164.0,80.5 172.0,81.1 180.0,80.2 188.0,79.9 196.0,76.5 204.0,78.3 212.0,79.0 220.0,82.2 228.0,80.3 236.0,78.7 244.0,77.0 252.0,75.2 260.0,69.8 268.0,71.7 276.0,76.7 284.0,82.5" class="hist"/>
+<polyline points="284.0,82.5 287.6,82.3 291.1,81.4 294.7,79.5 301.8,74.7 316.0,62.6" class="mid"/>
+<line x1="284.0" x2="284.0" y1="10" y2="130" class="now"/>
+<circle cx="284.0" cy="82.5" r="3.5" class="dot"/>
+<text x="4" y="145" class="ax">2017</text>
+<text x="280.0" y="12" class="ax" text-anchor="end">Latest</text>
+<text x="316" y="145" class="ax" text-anchor="end">2028Q4</text>
+</svg>
+<p class="small muted">Mean dwelling price, ABS. Shaded: 80% range to 2028Q4.</p>
+<h4>What's pushing the 12-month call</h4>
+<svg viewBox="0 0 320 220" class="drv" role="img" aria-label="What is pushing the 12-month forecast">
+<line x1="160.0" x2="160.0" y1="14" y2="214" class="axis"/><text x="0" y="10" class="dl">Growth in new home lending, 12 months</text><rect x="50.0" y="16" width="110.0" height="12" class="neg"/><text x="46.0" y="26" class="dv" text−anchor="end">−0.7 pts</text><text x="0" y="54" class="dl">Price vs its 5-year average</text><rect x="160.0" y="60" width="101.6" height="12" class="pos"/><text x="265.6" y="70" class="dv" text−anchor="start">+0.6 pts</text><text x="0" y="98" class="dl">Change in mortgage rate, 12 months</text><rect x="108.1" y="104" width="51.9" height="12" class="neg"/><text x="104.1" y="114" class="dv" text−anchor="end">−0.3 pts</text><text x="0" y="142" class="dl">Price change last quarter</text><rect x="111.3" y="148" width="48.7" height="12" class="neg"/><text x="107.3" y="158" class="dv" text−anchor="end">−0.3 pts</text><text x="0" y="186" class="dl">Price change last 12 months</text><rect x="160.0" y="192" width="17.2" height="12" class="pos"/><text x="181.2" y="202" class="dv" text−anchor="start">+0.1 pts</text></svg>
+</article><article class="card">
+<header><h3>Queensland</h3><span class="pill up">+4.3% in 12m</span></header>
+<svg viewBox="0 0 320 150" class="fan" role="img" aria-label="Price history and forecast range">
+<line x1="4" x2="316" y1="100.0" y2="100.0" class="grid"/><line x1="4" x2="316" y1="70.0" y2="70.0" class="grid"/><line x1="4" x2="316" y1="40.0" y2="40.0" class="grid"/>
+<polygon points="284.0,59.8 287.6,59.4 291.1,54.3 294.7,49.4 301.8,39.4 316.0,15.2 316.0,59.3 301.8,62.0 294.7,62.8 291.1,61.8 287.6,59.4" class="band"/>
+<polyline points="4.0,127.5 12.0,127.2 20.0,127.0 28.0,126.4 36.0,127.1 44.0,128.2 52.0,127.5 60.0,126.6 68.0,125.9 76.0,125.3 84.0,125.4 92.0,123.4 100.0,120.9 108.0,117.2 116.0,112.0 124.0,107.5 132.0,100.3 140.0,96.2 148.0,95.2 156.0,97.3 164.0,98.3 172.0,97.6 180.0,95.2 188.0,91.9 196.0,88.8 204.0,85.5 212.0,80.8 220.0,78.8 228.0,76.2 236.0,73.6 244.0,71.0 252.0,66.1 260.0,59.6 268.0,54.5 276.0,54.8 284.0,59.8" class="hist"/>
+<polyline points="284.0,59.8 287.6,59.4 291.1,58.6 294.7,57.3 301.8,53.9 316.0,45.4" class="mid"/>
+<line x1="284.0" x2="284.0" y1="10" y2="130" class="now"/>
+<circle cx="284.0" cy="59.8" r="3.5" class="dot"/>
+<text x="4" y="145" class="ax">2017</text>
+<text x="280.0" y="12" class="ax" text-anchor="end">Latest</text>
+<text x="316" y="145" class="ax" text-anchor="end">2028Q4</text>
+</svg>
+<p class="small muted">Mean dwelling price, ABS. Shaded: 80% range to 2028Q4.</p>
+<h4>What's pushing the 12-month call</h4>
+<svg viewBox="0 0 320 176" class="drv" role="img" aria-label="What is pushing the 12-month forecast">
+<line x1="160.0" x2="160.0" y1="14" y2="170" class="axis"/><text x="0" y="10" class="dl">Growth in new home lending, 12 months</text><rect x="50.0" y="16" width="110.0" height="12" class="neg"/><text x="46.0" y="26" class="dv" text−anchor="end">−0.8 pts</text><text x="0" y="54" class="dl">Price change last quarter</text><rect x="110.4" y="60" width="49.6" height="12" class="neg"/><text x="106.4" y="70" class="dv" text−anchor="end">−0.4 pts</text><text x="0" y="98" class="dl">Price vs its 5-year average</text><rect x="112.5" y="104" width="47.5" height="12" class="neg"/><text x="108.5" y="114" class="dv" text−anchor="end">−0.3 pts</text><text x="0" y="142" class="dl">Change in mortgage rate, 12 months</text><rect x="115.0" y="148" width="45.0" height="12" class="neg"/><text x="111.0" y="158" class="dv" text−anchor="end">−0.3 pts</text></svg>
+</article><article class="card">
+<header><h3>Western Australia</h3><span class="pill up">+4.2% in 12m</span></header>
+<svg viewBox="0 0 320 150" class="fan" role="img" aria-label="Price history and forecast range">
+<line x1="4" x2="316" y1="100.0" y2="100.0" class="grid"/><line x1="4" x2="316" y1="70.0" y2="70.0" class="grid"/><line x1="4" x2="316" y1="40.0" y2="40.0" class="grid"/>
+<polygon points="284.0,66.7 287.6,65.9 291.1,59.7 294.7,53.7 301.8,42.3 316.0,15.1 316.0,71.3 301.8,71.0 294.7,70.7 291.1,69.1 287.6,65.9" class="band"/>
+<polyline points="4.0,124.8 12.0,124.8 20.0,126.4 28.0,126.2 36.0,127.0 44.0,127.5 52.0,128.2 60.0,127.8 68.0,128.3 76.0,128.1 84.0,128.3 92.0,125.6 100.0,122.2 108.0,118.9 116.0,118.7 124.0,117.3 132.0,114.7 140.0,113.7 148.0,111.9 156.0,113.7 164.0,111.8 172.0,110.8 180.0,109.4 188.0,106.2 196.0,101.8 204.0,97.8 212.0,91.1 220.0,89.8 228.0,86.5 236.0,85.2 244.0,81.3 252.0,77.9 260.0,68.1 268.0,60.4 276.0,61.5 284.0,66.7" class="hist"/>
+<polyline points="284.0,66.7 287.6,65.9 291.1,65.1 294.7,63.8 301.8,60.9 316.0,54.3" class="mid"/>
+<line x1="284.0" x2="284.0" y1="10" y2="130" class="now"/>
+<circle cx="284.0" cy="66.7" r="3.5" class="dot"/>
+<text x="4" y="145" class="ax">2017</text>
+<text x="280.0" y="12" class="ax" text-anchor="end">Latest</text>
+<text x="316" y="145" class="ax" text-anchor="end">2028Q4</text>
+</svg>
+<p class="small muted">Mean dwelling price, ABS. Shaded: 80% range to 2028Q4.</p>
+<h4>What's pushing the 12-month call</h4>
+<svg viewBox="0 0 320 220" class="drv" role="img" aria-label="What is pushing the 12-month forecast">
+<line x1="160.0" x2="160.0" y1="14" y2="214" class="axis"/><text x="0" y="10" class="dl">Price vs its 5-year average</text><rect x="50.0" y="16" width="110.0" height="12" class="neg"/><text x="46.0" y="26" class="dv" text−anchor="end">−0.7 pts</text><text x="0" y="54" class="dl">Price change last quarter</text><rect x="98.5" y="60" width="61.5" height="12" class="neg"/><text x="94.5" y="70" class="dv" text−anchor="end">−0.4 pts</text><text x="0" y="98" class="dl">Change in mortgage rate, 12 months</text><rect x="109.0" y="104" width="51.0" height="12" class="neg"/><text x="105.0" y="114" class="dv" text−anchor="end">−0.3 pts</text><text x="0" y="142" class="dl">Growth in new home lending, 12 months</text><rect x="111.6" y="148" width="48.4" height="12" class="neg"/><text x="107.6" y="158" class="dv" text−anchor="end">−0.3 pts</text><text x="0" y="186" class="dl">Population growth, 12 months</text><rect x="160.0" y="192" width="20.3" height="12" class="pos"/><text x="184.3" y="202" class="dv" text−anchor="start">+0.1 pts</text></svg>
+</article><article class="card">
+<header><h3>South Australia</h3><span class="pill up">+4.8% in 12m</span></header>
+<svg viewBox="0 0 320 150" class="fan" role="img" aria-label="Price history and forecast range">
+<line x1="4" x2="316" y1="100.0" y2="100.0" class="grid"/><line x1="4" x2="316" y1="70.0" y2="70.0" class="grid"/><line x1="4" x2="316" y1="40.0" y2="40.0" class="grid"/>
+<polygon points="284.0,58.1 287.6,57.1 291.1,52.1 294.7,47.3 301.8,37.9 316.0,15.2 316.0,54.2 301.8,57.9 294.7,59.3 291.1,58.7 287.6,57.1" class="band"/>
+<polyline points="4.0,128.1 12.0,127.7 20.0,128.1 28.0,127.8 36.0,126.7 44.0,127.0 52.0,127.4 60.0,127.7 68.0,125.2 76.0,126.0 84.0,125.7 92.0,123.6 100.0,120.8 108.0,118.5 116.0,115.2 124.0,111.1 132.0,104.8 140.0,101.2 148.0,100.4 156.0,100.7 164.0,98.9 172.0,98.8 180.0,94.5 188.0,92.7 196.0,88.4 204.0,84.4 212.0,81.9 220.0,77.6 228.0,73.3 236.0,73.8 244.0,70.8 252.0,66.7 260.0,61.0 268.0,57.2 276.0,55.3 284.0,58.1" class="hist"/>
+<polyline points="284.0,58.1 287.6,57.1 291.1,55.9 294.7,54.3 301.8,50.7 316.0,41.8" class="mid"/>
+<line x1="284.0" x2="284.0" y1="10" y2="130" class="now"/>
+<circle cx="284.0" cy="58.1" r="3.5" class="dot"/>
+<text x="4" y="145" class="ax">2017</text>
+<text x="280.0" y="12" class="ax" text-anchor="end">Latest</text>
+<text x="316" y="145" class="ax" text-anchor="end">2028Q4</text>
+</svg>
+<p class="small muted">Mean dwelling price, ABS. Shaded: 80% range to 2028Q4.</p>
+<h4>What's pushing the 12-month call</h4>
+<svg viewBox="0 0 320 220" class="drv" role="img" aria-label="What is pushing the 12-month forecast">
+<line x1="160.0" x2="160.0" y1="14" y2="214" class="axis"/><text x="0" y="10" class="dl">Price vs its 5-year average</text><rect x="50.0" y="16" width="110.0" height="12" class="neg"/><text x="46.0" y="26" class="dv" text−anchor="end">−0.4 pts</text><text x="0" y="54" class="dl">Growth in new home lending, 12 months</text><rect x="66.7" y="60" width="93.3" height="12" class="neg"/><text x="62.7" y="70" class="dv" text−anchor="end">−0.4 pts</text><text x="0" y="98" class="dl">Change in mortgage rate, 12 months</text><rect x="77.2" y="104" width="82.8" height="12" class="neg"/><text x="73.2" y="114" class="dv" text−anchor="end">−0.3 pts</text><text x="0" y="142" class="dl">Price change last quarter</text><rect x="100.1" y="148" width="59.9" height="12" class="neg"/><text x="96.1" y="158" class="dv" text−anchor="end">−0.2 pts</text><text x="0" y="186" class="dl">Population growth, 12 months</text><rect x="139.7" y="192" width="20.3" height="12" class="neg"/><text x="135.7" y="202" class="dv" text−anchor="end">−0.1 pts</text></svg>
+</article><article class="card">
+<header><h3>Tasmania</h3><span class="pill up">+5.3% in 12m</span></header>
+<svg viewBox="0 0 320 150" class="fan" role="img" aria-label="Price history and forecast range">
+<line x1="4" x2="316" y1="100.0" y2="100.0" class="grid"/><line x1="4" x2="316" y1="70.0" y2="70.0" class="grid"/><line x1="4" x2="316" y1="40.0" y2="40.0" class="grid"/>
+<polygon points="284.0,68.8 287.6,67.8 291.1,61.6 294.7,55.8 301.8,44.2 316.0,15.4 316.0,67.4 301.8,70.5 294.7,71.3 291.1,70.1 287.6,67.8" class="band"/>
+<polyline points="4.0,128.0 12.0,125.5 20.0,124.9 28.0,123.4 36.0,122.4 44.0,123.2 52.0,121.2 60.0,121.1 68.0,117.5 76.0,114.7 84.0,114.6 92.0,114.4 100.0,107.5 108.0,99.5 116.0,95.2 124.0,88.0 132.0,74.6 140.0,73.5 148.0,74.8 156.0,76.5 164.0,78.6 172.0,77.7 180.0,78.8 188.0,79.5 196.0,79.5 204.0,77.7 212.0,79.6 220.0,81.9 228.0,77.7 236.0,76.7 244.0,77.1 252.0,74.3 260.0,67.0 268.0,67.4 276.0,68.2 284.0,68.8" class="hist"/>
+<polyline points="284.0,68.8 287.6,67.8 291.1,66.5 294.7,64.9 301.8,61.1 316.0,51.3" class="mid"/>
+<line x1="284.0" x2="284.0" y1="10" y2="130" class="now"/>
+<circle cx="284.0" cy="68.8" r="3.5" class="dot"/>
+<text x="4" y="145" class="ax">2017</text>
+<text x="280.0" y="12" class="ax" text-anchor="end">Latest</text>
+<text x="316" y="145" class="ax" text-anchor="end">2028Q4</text>
+</svg>
+<p class="small muted">Mean dwelling price, ABS. Shaded: 80% range to 2028Q4.</p>
+<h4>What's pushing the 12-month call</h4>
+<svg viewBox="0 0 320 220" class="drv" role="img" aria-label="What is pushing the 12-month forecast">
+<line x1="160.0" x2="160.0" y1="14" y2="214" class="axis"/><text x="0" y="10" class="dl">Growth in new home lending, 12 months</text><rect x="50.0" y="16" width="110.0" height="12" class="neg"/><text x="46.0" y="26" class="dv" text−anchor="end">−0.4 pts</text><text x="0" y="54" class="dl">Change in mortgage rate, 12 months</text><rect x="62.5" y="60" width="97.5" height="12" class="neg"/><text x="58.5" y="70" class="dv" text−anchor="end">−0.3 pts</text><text x="0" y="98" class="dl">Price vs its 5-year average</text><rect x="160.0" y="104" width="81.7" height="12" class="pos"/><text x="245.7" y="114" class="dv" text−anchor="start">+0.3 pts</text><text x="0" y="142" class="dl">Population growth, 12 months</text><rect x="107.3" y="148" width="52.7" height="12" class="neg"/><text x="103.3" y="158" class="dv" text−anchor="end">−0.2 pts</text><text x="0" y="186" class="dl">Price change last quarter</text><rect x="123.2" y="192" width="36.8" height="12" class="neg"/><text x="119.2" y="202" class="dv" text−anchor="end">−0.1 pts</text></svg>
+</article><article class="card">
+<header><h3>ACT</h3><span class="pill up">+3.3% in 12m</span></header>
+<svg viewBox="0 0 320 150" class="fan" role="img" aria-label="Price history and forecast range">
+<line x1="4" x2="316" y1="100.0" y2="100.0" class="grid"/><line x1="4" x2="316" y1="70.0" y2="70.0" class="grid"/><line x1="4" x2="316" y1="40.0" y2="40.0" class="grid"/>
+<polygon points="284.0,76.9 287.6,77.0 291.1,70.2 294.7,63.5 301.8,50.1 316.0,16.9 316.0,81.6 301.8,83.3 294.7,83.3 291.1,81.2 287.6,77.0" class="band"/>
+<polyline points="4.0,126.1 12.0,125.4 20.0,124.4 28.0,125.4 36.0,124.7 44.0,126.0 52.0,126.4 60.0,125.5 68.0,119.6 76.0,120.6 84.0,117.6 92.0,115.0 100.0,109.4 108.0,99.8 116.0,87.8 124.0,84.0 132.0,67.5 140.0,70.3 148.0,67.6 156.0,76.9 164.0,74.1 172.0,78.0 180.0,77.8 188.0,76.8 196.0,77.0 204.0,76.0 212.0,73.7 220.0,74.1 228.0,77.1 236.0,78.3 244.0,75.8 252.0,76.5 260.0,66.0 268.0,68.2 276.0,71.3 284.0,76.9" class="hist"/>
+<polyline points="284.0,76.9 287.6,77.0 291.1,76.5 294.7,75.2 301.8,71.4 316.0,61.6" class="mid"/>
+<line x1="284.0" x2="284.0" y1="10" y2="130" class="now"/>
+<circle cx="284.0" cy="76.9" r="3.5" class="dot"/>
+<text x="4" y="145" class="ax">2017</text>
+<text x="280.0" y="12" class="ax" text-anchor="end">Latest</text>
+<text x="316" y="145" class="ax" text-anchor="end">2028Q4</text>
+</svg>
+<p class="small muted">Mean dwelling price, ABS. Shaded: 80% range to 2028Q4.</p>
+<h4>What's pushing the 12-month call</h4>
+<svg viewBox="0 0 320 220" class="drv" role="img" aria-label="What is pushing the 12-month forecast">
+<line x1="160.0" x2="160.0" y1="14" y2="214" class="axis"/><text x="0" y="10" class="dl">Growth in new home lending, 12 months</text><rect x="50.0" y="16" width="110.0" height="12" class="neg"/><text x="46.0" y="26" class="dv" text−anchor="end">−0.7 pts</text><text x="0" y="54" class="dl">Price vs its 5-year average</text><rect x="160.0" y="60" width="95.4" height="12" class="pos"/><text x="259.4" y="70" class="dv" text−anchor="start">+0.6 pts</text><text x="0" y="98" class="dl">Change in mortgage rate, 12 months</text><rect x="107.7" y="104" width="52.3" height="12" class="neg"/><text x="103.7" y="114" class="dv" text−anchor="end">−0.3 pts</text><text x="0" y="142" class="dl">Price change last quarter</text><rect x="108.5" y="148" width="51.5" height="12" class="neg"/><text x="104.5" y="158" class="dv" text−anchor="end">−0.3 pts</text><text x="0" y="186" class="dl">Price change last 12 months</text><rect x="160.0" y="192" width="10.3" height="12" class="pos"/><text x="174.3" y="202" class="dv" text−anchor="start">+0.1 pts</text></svg>
+</article><article class="card">
+<header><h3>Northern Territory</h3><span class="pill mixed">+3.4% in 12m</span></header>
+<svg viewBox="0 0 320 150" class="fan" role="img" aria-label="Price history and forecast range">
+<line x1="4" x2="316" y1="100.0" y2="100.0" class="grid"/><line x1="4" x2="316" y1="70.0" y2="70.0" class="grid"/><line x1="4" x2="316" y1="40.0" y2="40.0" class="grid"/>
+<polygon points="284.0,82.7 287.6,81.7 291.1,73.1 294.7,65.6 301.8,51.2 316.0,16.1 316.0,93.7 301.8,90.9 294.7,89.2 291.1,86.2 287.6,81.7" class="band"/>
+<polyline points="4.0,120.7 12.0,118.9 20.0,120.6 28.0,126.1 36.0,119.3 44.0,122.8 52.0,121.0 60.0,121.1 68.0,127.2 76.0,126.3 84.0,123.9 92.0,125.4 100.0,116.8 108.0,119.3 116.0,114.1 124.0,111.0 132.0,106.7 140.0,100.2 148.0,106.7 156.0,109.4 164.0,105.2 172.0,103.5 180.0,103.4 188.0,109.7 196.0,105.8 204.0,100.6 212.0,99.2 220.0,107.2 228.0,106.5 236.0,106.9 244.0,99.4 252.0,95.0 260.0,89.7 268.0,87.6 276.0,83.7 284.0,82.7" class="hist"/>
+<polyline points="284.0,82.7 287.6,81.7 291.1,80.7 294.7,79.7 301.8,77.0 316.0,70.9" class="mid"/>
+<line x1="284.0" x2="284.0" y1="10" y2="130" class="now"/>
+<circle cx="284.0" cy="82.7" r="3.5" class="dot"/>
+<text x="4" y="145" class="ax">2017</text>
+<text x="280.0" y="12" class="ax" text-anchor="end">Latest</text>
+<text x="316" y="145" class="ax" text-anchor="end">2028Q4</text>
+</svg>
+<p class="small muted">Mean dwelling price, ABS. Shaded: 80% range to 2028Q4.</p>
+<h4>What's pushing the 12-month call</h4>
+<svg viewBox="0 0 320 220" class="drv" role="img" aria-label="What is pushing the 12-month forecast">
+<line x1="160.0" x2="160.0" y1="14" y2="214" class="axis"/><text x="0" y="10" class="dl">Change in mortgage rate, 12 months</text><rect x="50.0" y="16" width="110.0" height="12" class="neg"/><text x="46.0" y="26" class="dv" text−anchor="end">−0.3 pts</text><text x="0" y="54" class="dl">Growth in new home lending, 12 months</text><rect x="66.7" y="60" width="93.3" height="12" class="neg"/><text x="62.7" y="70" class="dv" text−anchor="end">−0.3 pts</text><text x="0" y="98" class="dl">Price vs its 5-year average</text><rect x="120.6" y="104" width="39.4" height="12" class="neg"/><text x="116.6" y="114" class="dv" text−anchor="end">−0.1 pts</text><text x="0" y="142" class="dl">Population growth, 12 months</text><rect x="160.0" y="148" width="25.0" height="12" class="pos"/><text x="189.0" y="158" class="dv" text−anchor="start">+0.1 pts</text><text x="0" y="186" class="dl">Price change last 12 months</text><rect x="142.8" y="192" width="17.2" height="12" class="neg"/><text x="138.8" y="202" class="dv" text−anchor="end">−0.1 pts</text></svg>
+</article></div>
+</section>
+
+<section>
+  <h2>Conditions going in</h2>
+  <div class="kpis">
+<div><span class="k">Cash rate</span><span class="v">4.83%</span><span class="s">RBA, 2026-11</span></div>
+<div><span class="k">Variable mortgage rate</span><span class="v">7.05%</span><span class="s">Discounted, owner-occupier · +1.00 pts in 12m</span></div>
+<div><span class="k">Housing credit growth</span><span class="v">6.7%</span><span class="s">12 months to 2026-10</span></div>
+<div><span class="k">Unemployment</span><span class="v">4.8%</span><span class="s">Trend, 2026-10</span></div>
+</div>
+<div class="scroll"><table class="snap"><thead><tr><th>State</th><th>Unemployment</th><th>Change, 6m</th><th>New lending, 12m</th><th>Population, 12m</th><th>Prices, 12m</th><th>Price vs 5-yr avg</th></tr></thead>
+<tbody><tr><th scope='row'>NSW</th><td class='num'>4.6%</td><td class='num'>+0.35 pts</td><td class='num'>−27.7%</td><td class='num'>+1.2%</td><td class='num'>−4.6%</td><td class='num'>+0.9%</td></tr><tr><th scope='row'>VIC</th><td class='num'>5.2%</td><td class='num'>+0.38 pts</td><td class='num'>−18.3%</td><td class='num'>+1.6%</td><td class='num'>−3.9%</td><td class='num'>−2.7%</td></tr><tr><th scope='row'>QLD</th><td class='num'>4.7%</td><td class='num'>+0.53 pts</td><td class='num'>−21.6%</td><td class='num'>+1.7%</td><td class='num'>+5.1%</td><td class='num'>+19.2%</td></tr><tr><th scope='row'>WA</th><td class='num'>4.5%</td><td class='num'>+0.18 pts</td><td class='num'>−6.3%</td><td class='num'>+2.2%</td><td class='num'>+9.9%</td><td class='num'>+27.1%</td></tr><tr><th scope='row'>SA</th><td class='num'>4.6%</td><td class='num'>+0.45 pts</td><td class='num'>−8.1%</td><td class='num'>+1.1%</td><td class='num'>+6.7%</td><td class='num'>+21.2%</td></tr><tr><th scope='row'>TAS</th><td class='num'>5.3%</td><td class='num'>+0.35 pts</td><td class='num'>−8.1%</td><td class='num'>+0.5%</td><td class='num'>+4.4%</td><td class='num'>+5.4%</td></tr><tr><th scope='row'>ACT</th><td class='num'>4.2%</td><td class='num'>+0.13 pts</td><td class='num'>−18.1%</td><td class='num'>+1.3%</td><td class='num'>−0.2%</td><td class='num'>−1.7%</td></tr><tr><th scope='row'>NT</th><td class='num'>5.0%</td><td class='num'>+0.37 pts</td><td class='num'>−5.2%</td><td class='num'>+1.9%</td><td class='num'>+9.4%</td><td class='num'>+14.1%</td></tr></tbody></table></div>
+<p class="small muted">Lending to 2026Q3 (ABS, seasonally adjusted, owner-occupier plus investor, excluding refinancing). Population to 2026Q1. Prices to 2026Q3.</p>
+</section>
+
+<section>
+  <h2>How much to trust it</h2>
+  <p class="small muted">Back-test: at every quarter from 2010Q1 the model was re-built using only data available at the time, then scored against what happened. Each row pools all eight states.</p>
+  <div class="scroll"><table class="snap"><thead><tr><th>Horizon</th><th>Test forecasts</th><th>Typical miss</th>
+<th>Better than "no change"</th><th>Better than long-run trend</th><th>Direction right</th><th>Landed in 80% range</th><th>Falls that happened</th></tr></thead>
+<tbody><tr><th scope='row'>3 months</th><td class='num'>512</td><td class='num'>2.2 pts</td><td class='num'>+3%</td><td class='num'>+1%</td><td class='num'>63%</td><td class='num'>77%</td><td class='num'>179</td></tr><tr><th scope='row'>6 months</th><td class='num'>496</td><td class='num'>3.7 pts</td><td class='num'>+3%</td><td class='num'>−1%</td><td class='num'>67%</td><td class='num'>75%</td><td class='num'>154</td></tr><tr><th scope='row'>12 months</th><td class='num'>464</td><td class='num'>5.9 pts</td><td class='num'>+10%</td><td class='num'>−2%</td><td class='num'>76%</td><td class='num'>78%</td><td class='num'>112</td></tr><tr><th scope='row'>24 months</th><td class='num'>400</td><td class='num'>10.2 pts</td><td class='num'>+17%</td><td class='num'>−2%</td><td class='num'>83%</td><td class='num'>79%</td><td class='num'>69</td></tr></tbody></table></div>
+  <div class="plain small"><b>In plain English:</b> the model beats "prices won't move" at every horizon. It roughly matches "prices grow at their long-run average," with a small edge at 3 months and a small loss at 12–24 months. Its ranges are well calibrated (about 80% of outcomes landed inside the 80% range). Its middle estimate has almost never called a fall in advance. House prices are hard to forecast, and this model is a disciplined starting point, not a crystal ball.</div>
+</section>
+
+<section class="two">
+  <div>
+    <h2>How it works</h2>
+    <ul class="small">
+      <li><b>Prices.</b> ABS mean dwelling price by state, quarterly from Sep 2011. Before that, history is extended back to 2002 with the ABS capital-city price index.</li>
+      <li><b>Inputs.</b> Recent price momentum, price versus its 5-year average, change in the variable mortgage rate (RBA), change in state unemployment (ABS), growth in new home lending by state (ABS), state population growth (ABS) and rent growth (ABS CPI).</li>
+      <li><b>Model.</b> Each state's forecast is its own long-run trend growth plus a tilt for current conditions. The tilt comes from a shrunk (ridge) regression fitted across all eight states, one per horizon. Each input may only push prices in the direction economics expects, so rising rates or unemployment can never be read as good for prices.</li>
+      <li><b>Ranges and probabilities</b> come from the model's own past forecast errors, scaled for how volatile each state is. Darwin and Perth get wider ranges than Melbourne.</li>
+      <li><b>Refresh.</b> A scheduled job re-downloads every source on the 20th of each month, after the ABS Labour Force release, re-fits everything and rebuilds this page.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>Known limits</h2>
+    <ul class="small">
+      <li>The ABS mean price covers all dwellings, including ones that didn't sell, and shifts with the mix of houses and units. It moves more smoothly than auction-led indexes such as Cotality's.</li>
+      <li>Prices are quarterly and the latest reading is often preliminary, so the most recent quarter can be revised.</li>
+      <li>Rents are national, not by state. Interest rates are national.</li>
+      <li>No supply data yet (building approvals or completions), no investor tax settings, no credit policy shocks such as APRA serviceability changes.</li>
+      <li>About 23 years of history includes one GFC, the 2017–19 slowdown, COVID and the 2022 rate rises. A shock unlike those will be missed.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>Sources</h2>
+  <ul class="small"><li><a href="https://www.abs.gov.au/statistics/economy/price-indexes-and-inflation/total-value-dwellings/latest-release" rel="noopener">ABS — Total Value of Dwellings (mean dwelling price by state)</a></li><li><a href="https://www.abs.gov.au/statistics/economy/price-indexes-and-inflation/residential-property-price-indexes-eight-capital-cities/latest-release" rel="noopener">ABS — Residential Property Price Indexes (discontinued Dec 2021, used for 2002–2011 history)</a></li><li><a href="https://www.abs.gov.au/statistics/labour/employment-and-unemployment/labour-force-australia/latest-release" rel="noopener">ABS — Labour Force, Australia (unemployment by state)</a></li><li><a href="https://www.abs.gov.au/statistics/economy/finance/lending-indicators/latest-release" rel="noopener">ABS — Lending Indicators (new housing loan commitments by state)</a></li><li><a href="https://www.abs.gov.au/statistics/people/population/national-state-and-territory-population/latest-release" rel="noopener">ABS — National, State and Territory Population</a></li><li><a href="https://www.abs.gov.au/statistics/economy/price-indexes-and-inflation/consumer-price-index-australia/latest-release" rel="noopener">ABS — Consumer Price Index (rents)</a></li><li><a href="https://www.rba.gov.au/statistics/tables/#interest-rates" rel="noopener">RBA — F1.1 Interest Rates and Yields: Money Market (cash rate)</a></li><li><a href="https://www.rba.gov.au/statistics/tables/#interest-rates" rel="noopener">RBA — F5 Indicator Lending Rates (mortgage rates)</a></li><li><a href="https://www.rba.gov.au/statistics/tables/#money-credit" rel="noopener">RBA — D1 Growth in Selected Financial Aggregates (housing credit)</a></li><li><a href="https://www.abs.gov.au/about/data-services/application-programming-interfaces-apis/data-api-user-guide" rel="noopener">ABS Data API (how the numbers are pulled)</a></li></ul>
+</section>
+
+<p class="disc"><b>General information only.</b> This page is general information and does not consider anyone's objectives, financial situation or needs. It is not financial or property advice, and it is not a recommendation to buy, sell or hold any property or financial product. Forecasts are statistical estimates that can be wrong. Content must be reviewed by a licensed adviser before being used with clients or published.</p>
+</main>
